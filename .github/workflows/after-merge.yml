@@ -1,0 +1,10 @@
+# App がマージした後に、main への push でワークフローが起動するかを確かめる（auto-merge-poc#11）。
+name: after-merge
+on:
+  push:
+    branches: [main]
+jobs:
+  after-merge:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "pushed by ${{ github.actor }}"

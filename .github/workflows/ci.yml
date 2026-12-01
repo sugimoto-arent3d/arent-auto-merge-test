@@ -1,0 +1,9 @@
+# 必須チェック（Ruleset で test を必須にする）。
+# 「予約された状態」と「CI が通った後の状態」を区別して試せるよう、60 秒待ってから成功する。
+name: ci
+on: pull_request
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 60 && echo ok
