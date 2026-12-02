@@ -1,19 +1,18 @@
-# 全社標準（draft の PR では検査しない）の形を真似た CI。必須チェックは ci-failure-gate。
-# draft では checks もゲートもスキップし、Ready for review にすると走る。
+# draft の PR でも検査する形（arent-auto-merge と同じ）。必須チェックは ci-failure-gate。
+# Ready for review では走らせ直さない（draft の間に同じ commit を検査した結果が残るため）。
 # 「予約された状態」と「CI が通った後の状態」を区別して試せるよう、checks は 60 秒待ってから成功する。
 name: ci
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened]
 jobs:
   checks:
-    if: ${{ !github.event.pull_request.draft }}
     runs-on: ubuntu-latest
     steps:
       - run: sleep 60 && echo ok
   ci-failure-gate:
     needs: checks
-    if: ${{ always() && !github.event.pull_request.draft && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')) }}
+    if: ${{ always() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') || contains(needs.*.result, 'skipped')) }}
     runs-on: ubuntu-latest
     steps:
       - run: exit 1
