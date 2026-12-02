@@ -8,7 +8,7 @@ on:
 jobs:
   checks:
     if: ${{ !github.event.pull_request.draft }}
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, no-such-runner]
     steps:
       - run: sleep 60 && echo ok
   ci-failure-gate:
